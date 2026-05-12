@@ -1,0 +1,73 @@
+
+internal class Program1
+{
+     static double Add(double x,double y)
+    {
+          return x+y;
+        
+    }
+    static double Subtract(double x,double y)
+    {
+        return x-y; 
+    }
+    static double Multiply(double x,double y)
+    { 
+        return x*y; 
+    }
+    static double Divide(double x,double y)
+    {
+        if (y == 0)
+        {
+            Console.WriteLine("Cannot divide by zero");
+            return 0;
+        } 
+            
+        return x/y;
+    }
+      
+   
+    
+    static void Main(string[] args)
+    {
+        double FirstNumber;
+        double SecondNumber;
+        Console.WriteLine("Enter 1st number");
+        while (!double.TryParse(Console.ReadLine(), out FirstNumber))
+        {
+           Console.WriteLine("Enter a valid number for 1st number");
+        }
+
+
+        Console.WriteLine("Enter 2nd number");
+        while (!double.TryParse(Console.ReadLine(),out SecondNumber))
+        {
+            Console.WriteLine("Enter a valid number for 2nd number");
+        }
+        Console.WriteLine("Enter the operation +,-,*,/");
+        Console.WriteLine("--------");
+        char operation = Console.ReadKey().KeyChar;
+        double result;
+        switch (operation) {
+            case '+':
+         
+                result = Add(FirstNumber, SecondNumber);
+                break;
+            case '-':
+                result = Subtract(FirstNumber, SecondNumber);
+                break;
+            case '/':
+                result= Divide(FirstNumber, SecondNumber);
+                break;
+            case '*':
+                result= Multiply(FirstNumber, SecondNumber);
+                break;
+            default:
+                Console.WriteLine("Invalid Operation");
+                return;
+        }
+        
+        Console.WriteLine("Result= "+result);
+    }
+
+
+}
